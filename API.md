@@ -27,3 +27,130 @@ JSON j = {{{ "hello", "world" }}};
 ```
 Reason is that compiler cannot decide, whether you are trying create object with key "_hello_" and value "_world_", or array with entries "_hello_" and "_world_".
 These literals though, do allow creating even quite complex and long trees without issues, if there is luck that compiler can decide are you trying to add a object or array, or single element (at least in case of string). But it's better to use JSON::Array and JSON::Object, also because it makes constructor much easier to read. When using literals, especially with longer json's, it might become pretty difficult to read as there will be so many curly braces.
+This would be a lot better approach:
+```
+JSON json = JSON::Object({
+        { "obj1", "ovalue1" },
+        { "obj2", JSON::Object({
+                        { "child1", "value1" },
+                        { "child2", "value2" },
+                        { "child3", JSON::Array({
+                                        "avalue1", "avalue2", 1, 10, 924.05, nullptr,
+                                        JSON::Object({
+                                                        { "arrobj1", "aoval1" },
+                                                        { "arrobj2", "aoval2" }
+                                        }),
+                                        JSON::Array({ "arrval", nullptr, 14 }),
+                                        "avalue3", 19
+                                })
+                        }
+                })
+        },
+        { "obj3", "ovalue3" },
+        { "obj4", "ovalue4" },
+        { "obj5", JSON::Object({
+                        { "child5_1", "value5_1" },
+                        { "child5_2", "value5_2" }
+                }
+        )},
+        { "obj6", "ovalue6" }
+});
+```
+
+Following constructor will create tree like this:
+```
+{
+  "obj1": "ovalue1",
+  "obj2": {
+    "child1": "value1",
+    "child2": "value2",
+    "child3": [
+      "avalue1",
+      "avalue2",
+      1,
+      10,
+      924.050000,
+      null,
+      {
+        "arrobj1": "aoval1",
+        "arrobj2": "aoval2"
+      },
+      [
+        "arrval",
+        null,
+        14
+      ],
+      "avalue3",
+      19
+    ]
+  },
+  "obj3": "ovalue3",
+  "obj4": "ovalue4",
+  "obj5": {
+    "child5_1": "value5_1",
+    "child5_2": "value5_2"
+  },
+  "obj6": "ovalue6"
+}
+```
+
+## Types
+
+JSON object can be any of following:
+ - NULLPTR
+ - OBJECT
+ - ARRAY
+ - STRING
+ - FLOAT
+ - INT
+ - BOOL
+
+NULLPTR would be normally NULL, but that keyword is already reserved in C++ for alias to nullptr (or vice versa), so that's why it is NULLPTR instead of NULL. JSON variable's type can be queried with `type()` member.
+
+## Assignment
+
+ - operator [] <sub><sup>(subscript operator)</sup></sub>
+ - operator =
+ - += operator <sub><sup>(append operator)</sup></sub>
+ - at() <sub><sup>(same as operator [] but throws exception)</sup></sub>
+ - clear() <sub><sup>(clears object, array or string)</sup></sub>
+ - erase() <sub><sup>(removes element from object or array)</sup></sub>
+ - insert() <sub><sup>(add element to object or array)</sup></sub>
+ - append() <sub><sup>(same as above)</sup></sub>
+
+Assignment types do not need to match with previous type, here string type element is replaced with int type.
+```
+JSON json = "hello";
+json = 12;
+```
+
+Subscript operator [] works for both, objects and arrays, difference is that you either use name of key, which is a string, or index number from array. If key name is used, and type is not object, it will become object and overwrite any previous value, also if
+index number is used, element becomes a json array.
+```
+JSON json = JSON::Object({{ "key1", "value1" }});
+JSON obj = JSON::Object();
+JSON arr = JSON::Array();
+
+json["hello"] = "world";
+json["number"] = 1;
+arr[0] = "value1";
+arr.append("value2");
+
+json["obj"] = obj;
+json["arr"] = arr;
+```
+
+In example below, is also shown how you can combine other json values, json root element "_json_" type is object, and it's keys
+"_obj_" and "_arr_" are holding other JSON type variables, this code will produce following json:
+```
+{
+  "arr": [
+    "value1",
+    "value2"
+  ],
+  "hello": "world",
+  "key1": "value1",
+  "number": 1,
+  "obj": {}
+}
+```
