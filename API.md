@@ -26,4 +26,4 @@ but this won't:
 JSON j = {{{ "hello", "world" }}};
 ```
 Reason is that compiler cannot decide, whether you are trying create object with key "_hello_" and value "_world_", or array with entries "_hello_" and "_world_".
-These literals though, do allow creating even quite complex and long trees without issues, if there is luck that compiler can decide are you trying to add a object or array, or single element (at least in case of string).
+These literals though, do allow creating even quite complex and long trees without issues, if there is luck that compiler can decide are you trying to add a object or array, or single element (at least in case of string). But it's better to use JSON::Array and JSON::Object, also because it makes constructor much easier to read.
