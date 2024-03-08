@@ -154,3 +154,6 @@ In example below, is also shown how you can combine other json values, json root
   "obj": {}
 }
 ```
+
+## Comparators
+ - operator ==(JSON::TYPE) tests json value agains [types](#Types)
