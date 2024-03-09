@@ -207,7 +207,7 @@ You also can use **.at()** member, if it suites better your needs, though you mi
 ## Casting
  - to_string()
  - to_int() <sub><sup>casts to long long</sup></sub>
- - to_float() <sub>sup>despite the name, casts to double</sup></sub>
+ - to_float() <sub><sup>despite the name, casts to double</sup></sub>
  - to_double()
  - to_bool()
 
