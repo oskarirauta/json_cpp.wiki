@@ -235,6 +235,8 @@ When [previously mentioned](#Output) **export** member comes, parse command most
 
 WIP
 
+## Errors
+
 ## Utility functions
  - JSON::escape(const std::string&)
  - JSON::unescape(const std::string&)
