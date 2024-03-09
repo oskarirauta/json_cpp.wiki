@@ -156,4 +156,19 @@ In example below, is also shown how you can combine other json values, json root
 ```
 
 ## Comparators
- - operator ==(JSON::TYPE) tests json value agains [types](#Types)
+ - operator ==(JSON::TYPE) tests if json element is [type](#Types)
+ - operator !=(JSON::TYPE) tests if json element is not [type](#Types)
+ - operator ==(VALUE) where value can be anything to compare, such as std::string, double, bool, etc..
+
+```
+JSON json = JSON::Object({{ "key1", "value1" }});
+if ( json["key1"] == JSON::TYPE::STRING )
+        std::cout << "key1 type is string" << std::endl;
+
+if ((std::string)json["key1"] == "value1" )
+        std::cout << "key = value1" << std::endl;
+
+if ( std::string value = json["key1"]; value == "value1" )
+        std::cout << "key = value1" << std::endl;
+```
+On current version, you must cast value to compared value, such as is done on example above.
