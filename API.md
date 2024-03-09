@@ -155,6 +155,8 @@ In example below, is also shown how you can combine other json values, json root
 }
 ```
 
+Subscript operator[] can also be replaced with **.at()** member, difference is that it won't ever create a new member to json, as it throws is object type is incorrect (object or array, depending on argument being string or number); or if subscript is out of bounds when key or index does not exist. This can be catched. This issue when new members appear to json, is explained better in [Comparators](#Comparators) along with solutions to avoid it.
+
 ## Comparators
  - operator ==(JSON::TYPE) tests if json element is [type](#Types)
  - operator !=(JSON::TYPE) tests if json element is not [type](#Types)
@@ -166,9 +168,38 @@ if ( json["key1"] == JSON::TYPE::STRING )
         std::cout << "key1 type is string" << std::endl;
 
 if ((std::string)json["key1"] == "value1" )
-        std::cout << "key = value1" << std::endl;
+        std::cout << "key1 = value1" << std::endl;
 
 if ( std::string value = json["key1"]; value == "value1" )
-        std::cout << "key = value1" << std::endl;
+        std::cout << "key1 = value1" << std::endl;
+
+if ( json["key1"] == "value1" )
+        std::cout << "key1 = value1" << std::endl;
+
+if ( json["key2"] == "value2" )
+        std::cout << "key2 = value2" << std::endl;
 ```
-On current version, you must cast value to compared value, such as is done on example above.
+All above is valid tests- now there is a caveat; after performing these tests, we have a new value in our json:
+```
+{
+  "key1": "value1",
+  "key2": null
+}
+```
+key2 appeared there because we tested it, and to subscript operator able to give a reference to value, it had to create it. There is a solution to avoid this, though it's a bit more of work; you could test against a const! There is a member function that returns const, or you can also use **std::as_const** from _utility_ header.
+```
+const JSON c_json = json.as_const(); // or std::as_const(json) if you prefer that instead, result is same with both ways
+if ( json.as_const()["key2"] == "value2" )
+        std::cout << "key2 = value2" << std::endl;
+if ( std::as_const(json)["key2"] == "value2" )
+        std::cout << "key2 = value2" << std::endl;
+if ( c_json["key2"] == "value2" )
+        std::cout << "key2 = value2" << std::endl;
+```
+this would ensure that our json does not change, but still we succeeded doing this tests. You could also have all tests inside a function that accepts const JSON as argument, forcing argument to be const inside function.
+```
+{
+  "key1": "value1",
+}
+```
+You also can use **.at()** member, if it suites better your needs, though you might need to _try_ and _catch_ a exception, this method is better explained in [assingment](#Assignment) section.
