@@ -202,4 +202,21 @@ this would ensure that our json does not change, but still we succeeded doing th
   "key1": "value1",
 }
 ```
-You also can use **.at()** member, if it suites better your needs, though you might need to _try_ and _catch_ a exception, this method is better explained in [assingment](#Assignment) section.
+You also can use **.at()** member, if it suites better your needs, though you might need to _try_ and _catch_ a exception, this method is better explained in [assignment](#Assignment) section.
+
+## Casting
+ - to_string()
+ - to_int() <sub><sup>casts to long long</sup></sub>
+ - to_float() <sub>sup>despite the name, casts to double</sup></sub>
+ - to_double()
+ - to_bool()
+
+or you can use operator based casting, supported direct types are:
+ - std::to_string
+ - double
+ - long long
+ - bool
+
+and in-direct types ofcourse have int casted from long long for example.
+
+You can **always** cast to string, whether what is type of element, even for objects and arrays; casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised. Casting to bool from other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), it will succeed. String value's _true_ or _false_ though must be in lowercase.
