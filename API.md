@@ -220,3 +220,26 @@ or you can use operator based casting, supported direct types are:
 and in-direct types ofcourse have int casted from long long for example.
 
 You can **always** cast to string, whether what is type of element, even for objects and arrays; casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised. Casting to bool from other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), it will succeed. String value's _true_ or _false_ though must be in lowercase.
+
+## Output
+You can output your json data to string with **.dump(bool minified = false)** member.
+dump function outputs json data in _human readable format_ or as _minimised blob_, but that output does not follow json standard; escapes are handled in way that it allows developer to read and handle data but to store it to file, it will in most cases work, but with special characters and quotes and so on, it will be out of standardised format. I have plans to make **.export(bool minified = true)** function in future for this purpose.
+
+## Parsing
+ - parse(const std::string&) <sub><sup>throws exception on error</sup></sub>
+ - parse(const std::string&, JSON::error&) <sub><sup>error or JSON::ERROR_CODE::NO_ERROR instead of throwing</sup></sub>
+
+When [previously mentioned](#Output) **export** member comes, parse command most propably will be renamed to import, to follow logical naming of functions.
+
+## Iteration
+
+WIP
+
+## Utility functions
+ - JSON::escape(const std::string&)
+ - JSON::unescape(const std::string&)
+
+## Output streams
+Most types introduced are supported by ostream, including:
+ - JSON
+ - JSON::TYPE
