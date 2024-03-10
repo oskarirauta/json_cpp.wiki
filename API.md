@@ -229,7 +229,7 @@ dump function outputs json data in _human readable format_ or as _minimised blob
 
 ## Parsing
  - parse(const std::string&) <sub><sup>throws exception on error</sup></sub>
- - parse(const std::string&, JSON::error&) <sub><sup>error or JSON::ERROR_CODE::NO_ERROR instead of throwing</sup></sub>
+ - parse(const std::string&, JSON::ERROR&) <sub><sup>error or JSON::ERROR_CODE::NO_ERROR instead of throwing</sup></sub>
 
 static member parse creates a JSON from string
 
