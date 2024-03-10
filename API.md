@@ -107,6 +107,8 @@ JSON object can be any of following:
 
 NULLPTR would be normally NULL, but that keyword is already reserved in C++ for alias to nullptr (or vice versa), so that's why it is NULLPTR instead of NULL. JSON variable's type can be queried with `type()` member.
 
+In JSON standard, certain escape codes must be used with string, but when handling JSON types, you have _normal_ values accessible, unless you are exporting a **.dump()** - this means that if you have a string value that contains text _"hello world"_ it is as that when handling it; but when dumped, it's shown like like this _\"hello world\"_
+
 ## Assignment
 
  - operator [] <sub><sup>(subscript operator)</sup></sub>
@@ -219,7 +221,8 @@ or you can use operator based casting, supported direct types are:
 
 and in-direct types ofcourse have int casted from long long for example.
 
-You can **always** cast to string, whether what is type of element, even for objects and arrays; casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised.
+You can **always** cast to string, whether what is type of element, even for objects and arrays. If you are casting a object or array, it is same as you would had used **.dump()**
+Casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised.
 
 Casting to bool from some other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), these values can be casted to bool as well.
 
@@ -267,3 +270,5 @@ Most types introduced are supported by ostream, including:
  - JSON::ERROR_CODE
  - JSON::ERROR
  - JSON::exception
+
+directing JSON type to output stream is same as directing **.dump()** to output stream.
