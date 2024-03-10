@@ -219,23 +219,37 @@ or you can use operator based casting, supported direct types are:
 
 and in-direct types ofcourse have int casted from long long for example.
 
-You can **always** cast to string, whether what is type of element, even for objects and arrays; casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised. Casting to bool from other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), it will succeed. String value's _true_ or _false_ though must be in lowercase.
+You can **always** cast to string, whether what is type of element, even for objects and arrays; casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised.
+
+Casting to bool from some other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), these values can be casted to bool as well.
 
 ## Output
 You can output your json data to string with **.dump(bool minified = false)** member.
-dump function outputs json data in _human readable format_ or as _minimised blob_, but that output does not follow json standard; escapes are handled in way that it allows developer to read and handle data but to store it to file, it will in most cases work, but with special characters and quotes and so on, it will be out of standardised format. I have plans to make **.export(bool minified = true)** function in future for this purpose.
+dump function outputs json data in _human readable format_ or as _minimised blob_, in exportable format, meaning that it's _valid JSON_ with necessary string escapes.
 
 ## Parsing
  - parse(const std::string&) <sub><sup>throws exception on error</sup></sub>
  - parse(const std::string&, JSON::error&) <sub><sup>error or JSON::ERROR_CODE::NO_ERROR instead of throwing</sup></sub>
 
-When [previously mentioned](#Output) **export** member comes, parse command most propably will be renamed to import, to follow logical naming of functions.
+static member parse creates a JSON from string
 
 ## Iteration
 
 WIP
 
 ## Errors
+JSON uses it's own **JSON::exception** which inherits from _std::runtime_error_ - it isn't a lot different, but has some extra details that can be valuable when debugging.
+ - code() <sub><sup>JSON::ERROR_CODE</sup></sub>
+ - pos() <sub><sup>if error occurred while parsing, this contains position where error occurred</sup></sub>
+ - row() <sub><sup>if error occurred while parsing, this contains row where error occurred or 0 if no rows existed</sup></sub>
+ - column() <sub><sup>this contains column where error existed during parsing, if no rows were on JSON source, this is same as pos</sup></sub>
+ - coords() <sub><sup>row and column as std::pair<size_t, size_t></sup></sub>
+ - msg() <sub><sup>if exception has customised error message, it's here</sup></sub>
+ - describe() <sub><sup>JSON::ERROR_CODE of exception described</sup></sub>
+ - what()
+
+**.what()** is standard in exceptions; with **JSON::exception** it returns custom message(**.msg()**) if it is set(not empty), or description of **JSON::ERROR_CODE** error.
+This API has it's own page for used error codes.
 
 ## Utility functions
  - JSON::escape(const std::string&)
@@ -245,3 +259,6 @@ WIP
 Most types introduced are supported by ostream, including:
  - JSON
  - JSON::TYPE
+ - JSON::ERROR_CODE
+ - JSON::ERROR
+ - JSON::exception
