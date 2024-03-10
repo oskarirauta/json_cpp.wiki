@@ -235,7 +235,8 @@ static member parse creates a JSON from string
 
 ## Iteration
 
-WIP
+JSON is iteratable both with const and non-const, begin() and end() are available.
+Iteration produces a wrapper that is described in its own section of wiki.
 
 ## Errors
 JSON uses it's own **JSON::exception** which inherits from _std::runtime_error_ - it isn't a lot different, but has some extra details that can be valuable when debugging.
@@ -254,6 +255,10 @@ This API has it's own page for used error codes.
 ## Utility functions
  - JSON::escape(const std::string&)
  - JSON::unescape(const std::string&)
+
+## Other members
+
+WIP
 
 ## Output streams
 Most types introduced are supported by ostream, including:
