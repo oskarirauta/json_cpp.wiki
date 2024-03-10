@@ -236,7 +236,7 @@ static member parse creates a JSON from string
 ## Iteration
 
 JSON is iteratable both with const and non-const, begin() and end() are available.
-Iteration produces a wrapper that is described in its own section of wiki.
+Iteration produces a wrapper that is described in its own [section](Iteration) of wiki.
 
 ## Errors
 JSON uses it's own **JSON::exception** which inherits from _std::runtime_error_ - it isn't a lot different, but has some extra details that can be valuable when debugging.
@@ -250,7 +250,7 @@ JSON uses it's own **JSON::exception** which inherits from _std::runtime_error_ 
  - what()
 
 **.what()** is standard in exceptions; with **JSON::exception** it returns custom message(**.msg()**) if it is set(not empty), or description of **JSON::ERROR_CODE** error.
-This API has it's own page for used error codes.
+This API has it's own page for used [error codes](Error-codes).
 
 ## Utility functions
  - JSON::escape(const std::string&)
