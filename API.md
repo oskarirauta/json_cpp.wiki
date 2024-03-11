@@ -281,8 +281,10 @@ all utility functions are static and mainly used to manipulate strings, there ar
 ## Other members
  - bool empty()
  - bool contains(const std::string&)
+ - as_const()
 
-These functions can be tested if object or array is empty, or object contains element with key. **.empty()** works also on string type, to reveal if string is empty.
+These functions can be tested if object or array is empty, or object contains element with key. **.empty()** works also on string type, to reveal if string is empty.<br>
+**.as_const()**'s usefulness was earlier mentioned in [Comparators](#comparators) - it simply results as a JSON variable's constant version, same can be done with **std::as_const** which is utilised in this function as well.
 
 ## Output streams
 Most types introduced are supported by ostream, including:
