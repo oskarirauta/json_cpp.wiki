@@ -265,8 +265,10 @@ This API has it's own page for used [error codes](Error-codes).
 all utility functions are static and mainly used to manipulate strings, there are tools for escaping and unescaping strings, as well as turning string to lower case. In case that your string contains various special characters, such as unicode characters, tabs and line feeds, they can be trimmed with trim_special_chars, all functions return string modified from argument, without touching original string.
 
 ## Other members
+ - bool empty()
+ - bool contains(const std::string&)
 
-WIP
+These functions can be tested if object or array is empty, or object contains element with key. **.empty()** works also on string type, to reveal if string is empty.
 
 ## Output streams
 Most types introduced are supported by ostream, including:
