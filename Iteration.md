@@ -29,10 +29,13 @@ Wrappers have a set of functions that are available for normal JSON variable as 
  - bool to_bool()
 
 Most of these types are known from JSON variable and they do exactly the same. It's to prevent need to type
-```std::string str = it.value().to_string()```
-
+```
+std::string str = it.value().to_string()
+```
 instead, you can use this to access to_string:
-```std::string str = it.to_string()```
+```
+std::string str = it.to_string()
+```
 
 **bool named()** and **bool indexed()** are used to determine if container being iterated is object or array (or neither).
 **size_t size()** and **size_t length()** expose size of container being iterated, such as size of json object or array.
