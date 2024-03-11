@@ -258,6 +258,10 @@ This API has it's own page for used [error codes](Error-codes).
 ## Utility functions
  - JSON::escape(const std::string&)
  - JSON::unescape(const std::string&)
+ - JSON::to_lower(const std::string&)
+ - JSON::trim_special_chars(const std::string&)
+
+all utility functions are static and mainly used to manipulate strings, there are tools for escaping and unescaping strings, as well as turning string to lower case. In case that your string contains various special characters, such as unicode characters, tabs and line feeds, they can be trimmed with trim_special_chars, all functions return string modified from argument, without touching original string.
 
 ## Other members
 
