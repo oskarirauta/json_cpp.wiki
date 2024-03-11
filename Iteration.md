@@ -1,6 +1,6 @@
-Iteration is done through a wrapper that encapsulates JSON element, this is because of multiple available types in different containers; for this reason, same iterator could not return JSON element, without a wrapper - actually I've heard that Boost libraries do have this possibility through something called any_iterator - but I am not using Boost.
+Iteration is done through a wrapper that encapsulates JSON element, this is because of multiple available types in different containers; for this reason, same iterator could not return JSON element, without a wrapper - actually I've have heard that Boost libraries do have this possibility through something called any_iterator - but I am not using Boost.
 
-There are 2 of these wrappers, one is for const and on is for non-const iteration.
+There are 2 of these wrappers, one is for const and on is for non-const iteration.<br>
 Not much of container functions are made available on JSON variable; just the basics
 
  - begin()
@@ -37,10 +37,8 @@ instead, you can use this to access to_string:
 std::string str = it.to_string()
 ```
 
-**bool named()** and **bool indexed()** are used to determine if container being iterated is object or array (or neither).
-
-**size_t size()** and **size_t length()** expose size of container being iterated, such as size of json object or array.
-
+**bool named()** and **bool indexed()** are used to determine if container being iterated is object or array (or neither).<br>
+**size_t size()** and **size_t length()** expose size of container being iterated, such as size of json object or array.<br>
 **size_t index()** and **std::string name()** return indexes of containers. If **.index()** is used on other type than array, -1 is returned. Or if **.name()** is used on other type than object type, result is empty string.
 
 <h2><sub><sup>Operators</sup></sub></h2>
