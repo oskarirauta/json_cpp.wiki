@@ -12,8 +12,7 @@
  - JSON::String() - alias to std::string
  - JSON::Null() - alias to nullptr
 
-Extra constructors are unnecessary, you can simply use type directly or literature.
-
+Extra constructors are unnecessary, you can simply use type directly or literature.<br>
 JSON can be also constructed from other variables or variable types, such as variable types are
  - std::string
  - nullptr
@@ -21,8 +20,7 @@ JSON can be also constructed from other variables or variable types, such as var
  - double
  - bool
 
-<sup>* can be instantiated as long long</sup>
-
+<sup>* can be instantiated as long long</sup><br>
 Or you could be using literals, such as
 ```
 JSON json = "hello";
