@@ -30,6 +30,7 @@ Wrappers have a set of functions that are available for normal JSON variable as 
 
 Most of these types are known from JSON variable and they do exactly the same. It's to prevent need to type
 ```std::string str = it.value().to_string()```
+
 instead, you can use this to access to_string:
 ```std::string str = it.to_string()```
 
