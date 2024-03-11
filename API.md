@@ -25,8 +25,8 @@ but this won't:
 ```
 JSON j = {{{ "hello", "world" }}};
 ```
-Reason is that compiler cannot decide, whether you are trying create object with key "_hello_" and value "_world_", or array with entries "_hello_" and "_world_".
-These literals though, do allow creating even quite complex and long trees without issues, if there is luck that compiler can decide are you trying to add a object or array, or single element (at least in case of string). But it's better to use JSON::Array and JSON::Object, also because it makes constructor much easier to read. When using literals, especially with longer json's, it might become pretty difficult to read as there will be so many curly braces.
+Reason is that compiler cannot decide, whether you are trying create object with key "_hello_" and value "_world_", or array with entries "_hello_" and "_world_".<br>
+These literals though, do allow creating even quite complex and long trees without issues, if there is luck that compiler can decide are you trying to add a object or array, or single element (at least in case of string). But it's better to use JSON::Array and JSON::Object, also because it makes constructor much easier to read. When using literals, especially with longer json's, it might become pretty difficult to read as there will be so many curly braces.<br>
 This would be a lot better approach:
 ```
 JSON json = JSON::Object({
@@ -221,7 +221,7 @@ or you can use operator based casting, supported direct types are:
 
 and in-direct types ofcourse have int casted from long long for example.
 
-You can **always** cast to string, whether what is type of element, even for objects and arrays. If you are casting a object or array, it is same as you would had used **.dump()**
+You can **always** cast to string, whether what is type of element, even for objects and arrays. If you are casting a object or array, it is same as you would had used **.dump()**<br>
 Casting to numeric values, from objects and arrays will raise a exception, but it succeeds from strings, *if* string contains parseable numeric value or bool's true or false, if not exception is raised.
 
 Casting to bool from some other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), these values can be casted to bool as well.
@@ -229,8 +229,10 @@ Casting to bool from some other types works as well; if string contains either _
 There is also assistant for casting **bool is_convertible(const JSON::TYPE&)** and **bool convertible_to(const JSON::TYPE& type)** which both are same function. They are giving out a solution to test if type is available for casting to selected type, without exception. Even though string type can be casted from any type, this returns false when tested against array and object types, and when testing against numeric types, this will return false for null, even when casting allows conversion from null, resulting as a 0. Obviously when trying to test against object or array type, this will return false for every type, as they are not types available for casting.
 
 ## Output
-You can output your json data to string with **.dump(bool minified = false)** member.
-dump function outputs json data in _human readable format_ or as _minimised blob_, in exportable format, meaning that it's _valid JSON_ with necessary string escapes.
+You can output your json data to string with **.dump(bool minified = false)** member.<br>
+**.dump()* function outputs json data in _human readable format_ or as _minimised blob_, in exportable format, meaning that it's _valid JSON_ with necessary string escapes.
+
+**warning**, in case of special characters being used, it might not be that much of a human readable format after all
 
 ## Parsing
  - parse(const std::string&)
@@ -239,11 +241,12 @@ Static parse function creates JSON from string. If parsing fails, JSON::exceptio
 
 ## Iteration
 
-JSON is iteratable both with const and non-const, begin() and end() are available.
+JSON is iteratable both with const and non-const, begin() and end() are available.<br>
 Iteration produces a wrapper that is described in its own [section](Iteration) of wiki.
 
 ## Errors
 JSON uses it's own **JSON::exception** which inherits from _std::runtime_error_ - it isn't a lot different, but has some extra details that can be valuable when debugging.
+
  - code() <sub><sup>JSON::ERROR_CODE</sup></sub>
  - pos() <sub><sup>if error occurred while parsing, this contains position where error occurred</sup></sub>
  - row() <sub><sup>if error occurred while parsing, this contains row where error occurred or 0 if no rows existed</sup></sub>
@@ -253,8 +256,8 @@ JSON uses it's own **JSON::exception** which inherits from _std::runtime_error_ 
  - describe() <sub><sup>JSON::ERROR_CODE of exception described</sup></sub>
  - what()
 
-**.what()** is standard in exceptions; with **JSON::exception** it returns custom message(**.msg()**) if it is set(not empty), or description of **JSON::ERROR_CODE** error.
-This API has it's own page for used [error codes](Error-codes).
+**.what()** is standard in exceptions; with **JSON::exception** it returns custom message(**.msg()**) if it is set(not empty), or description of **JSON::ERROR_CODE** error.<br>
+This API has its own page for used [error codes](Error-codes).
 
 ## Utility functions
  - JSON::escape(const std::string&)
