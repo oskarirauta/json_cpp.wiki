@@ -37,9 +37,9 @@ instead, you can use this to access to_string:
 std::string str = it.to_string()
 ```
 
-**bool named()** and **bool indexed()** are used to determine if container being iterated is object or array (or neither).<br>
-**size_t size()** and **size_t length()** expose size of container being iterated, such as size of json object or array.<br>
-**size_t index()** and **std::string name()** return indexes of containers. If **.index()** is used on other type than array, -1 is returned. Or if **.name()** is used on other type than object type, result is empty string.
+ - **bool named()** and **bool indexed()** are used to determine if container being iterated is object or array (or neither).<br>
+ - **size_t size()** and **size_t length()** expose size of container being iterated, such as size of json object or array.<br>
+ - **size_t index()** and **std::string name()** return indexes of containers. If **.index()** is used on other type than array, -1 is returned. Or if **.name()** is used on other type than object type, result is empty string.
 
 <h2>Operators</h2>
  - std::string()
