@@ -10,7 +10,7 @@ Not much of container functions are made available on JSON variable; just the ba
 
 These usually are enough in most cases where user is not supposed to control the container through iterator, instead value in wrapper inside iterator. Both kind of wrappers have same functions, but using mutating functions on a const wrapper will result in thrown exception warning that function is not available for const.
 
-## <sub><sup>Result Wrapper</sup></sub>
+## Result Wrapper
 Wrappers have a set of functions that are available for normal JSON variable as well; not all, but for most people, enough. Through value() member, full access to JSON value of iterator though is available. On const wrapper it is copy of variable, and on non-const, it's reference to variable.
 
  - JSON::TYPE type()
