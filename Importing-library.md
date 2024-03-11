@@ -6,5 +6,5 @@ Library is relatively easy to import in your own projects by adding it as a sub-
  - $(INCLUDES)
 
 Then you only need to include _json/Makefile.inc_ in your project and link with **$(JSON_OBJS)**.<br>
-You can also change sub-module directory, if before _including_ **json/Makefile.inc** you set variable **JSON_DIR** to directory where you added it as sub-module.<br>
+You can also change sub-module directory, if before _including_ **json/Makefile.inc** you set variable **$(JSON_DIR)** to directory where you added it as sub-module.<br>
 Check [Makefile](../blob/main/Makefile) of example code.
