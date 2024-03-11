@@ -198,7 +198,7 @@ All above is valid tests- now there is a caveat; after performing these tests, w
   "key2": null
 }
 ```
-key2 appeared there because we tested it, and to subscript operator able to give a reference to value, it had to create it. There is a solution to avoid this, though it's a bit more of work; you could test against a const! There is a member function that returns const, or you can also use **std::as_const** from _utility_ header.
+key2 appeared there because we tested it, and to subscript operator able to give a reference to value, it had to create it. There is a solution to avoid this, though it's a bit more of work; you could test against a const! There is a member function [**.as_const**](#other) that returns const, or you can also use **std::as_const** from _utility_ header.
 ```
 const JSON c_json = json.as_const(); // or std::as_const(json) if you prefer that instead, result is same with both ways
 if ( json.as_const()["key2"] == "value2" )
