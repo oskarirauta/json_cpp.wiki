@@ -1,14 +1,52 @@
 Iteration is done through a wrapper that encapsulates JSON element, this is because of multiple available types in different containers; for this reason, same iterator could not return JSON element, without a wrapper - actually I've heard that Boost libraries do have this possibility through something called any_iterator - but I am not using Boost.
 
 There are 2 of these wrappers, one is for const and on is for non-const iteration.
-Not much of container member functions are made available; just the basics, such as
+Not much of container functions are made available on JSON variable; just the basics
 
  - begin()
  - end()
  - empty()
  - contains()
 
-Both kind of wrappers have same functions, but using mutating functions on a const wrapper will result in thrown exception warning that function is not available for const.
+These usually are enough in most cases where user is not supposed to control the container through iterator, instead value in wrapper inside iterator. Both kind of wrappers have same functions, but using mutating functions on a const wrapper will result in thrown exception warning that function is not available for const.
 
-## <sub><sup>Wrapper</sup></sub>
-Wrappers have a set of functions that are available for normal JSON variable as well; not all, but for most people, enough. Wrapper is utilised for example, when dumping JSON data to string. So it's a very much working wrapper.
+## <sub><sup>Result Wrapper</sup></sub>
+Wrappers have a set of functions that are available for normal JSON variable as well; not all, but for most people, enough. Through value() member, full access to JSON value of iterator though is available. On const wrapper it is copy of variable, and on non-const, it's reference to variable.
+
+ - JSON::TYPE type()
+ - bool indexed()
+ - bool named()
+ - size_t length()
+ - size_t index()
+ - std::string name()
+ - JSON value()
+ - size_t size()
+ - bool empty()
+ - std::string to_string()
+ - double to_float()
+ - double to_double()
+ - long long to int()
+ - bool to_bool()
+
+Most of these types are known from JSON variable and they do exactly the same. It's to prevent need to type
+```std::string str = it.value().to_string()```
+instead, you can use this to access to_string:
+```std::string str = it.to_string()```
+
+**bool named()** and **bool indexed()** are used to determine if container being iterated is object or array (or neither).
+**size_t size()** and **size_t length()** expose size of container being iterated, such as size of json object or array.
+**size_t index()** and **std::string name()** return indexes of containers. If **.index()** is used on other type than array, -1 is returned. Or if **.name()** is used on other type than object type, result is empty string.
+
+<h2><sub><sup>Operators</sup></sub></h2>
+ - std::string()
+ - double()
+ - long long()
+ - bool()
+
+These operators work exactly the same as they do when used with JSON() variable.
+
+<h2><sub><sup>Comparators</sup></sub></h2>
+ - bool operator ==(const JSON::TYPE type)
+ - bool operator !=(const JSON::TYPE type)
+
+Also types can be compared across iterators, without needing to go through `JSON value()`
