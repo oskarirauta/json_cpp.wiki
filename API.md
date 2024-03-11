@@ -226,6 +226,8 @@ Casting to numeric values, from objects and arrays will raise a exception, but i
 
 Casting to bool from some other types works as well; if string contains either _true_ or _false_, or a numeric value (not float), these values can be casted to bool as well.
 
+There is also assistant for casting **bool is_convertible(const JSON::TYPE&)** and **bool convertible_to(const JSON::TYPE& type)** which both are same function. They are giving out a solution to test if type is available for casting to selected type, without exception. Even though string type can be casted from any type, this returns false when tested against array and object types, and when testing against numeric types, this will return false for null, even when casting allows conversion from null, resulting as a 0. Obviously when trying to test against object or array type, this will return false for every type, as they are not types available for casting.
+
 ## Output
 You can output your json data to string with **.dump(bool minified = false)** member.
 dump function outputs json data in _human readable format_ or as _minimised blob_, in exportable format, meaning that it's _valid JSON_ with necessary string escapes.
