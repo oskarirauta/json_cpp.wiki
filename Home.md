@@ -1,2 +1,6 @@
-json_cpp is a small C++ json library.
-It is built around std::variant and it needs relatively new compiler (c++17 or newer), it's designed to follow usage of [SimpleJSON library](https://github.com/oskarirauta/SimpleJSON) although internally works quite differentially, beauty is in eye of the beholder, but usage of that library is very simple and straight-forward in my opinion; Some advantages on using json_cpp instead of SimpleJSON are more common ways to iterate through json objects, support for unicode characters, following of ways how other containers work, or at least mimicking them. Also, as json_cpp is not based on variants, sources and headers are distributed in way that it's more readable due to modularity. Also exception catching is made possible with json_cpp for error tolerance. Dis-advantages then might be when trying to read non-existent key from object, which creates a new key that remains empty- until either removed or written a value to it.
+json_cpp is a small C++ json library.<br>
+It is built around std::variant and needs a relatively new compiler (c++17 or newer) - it's designed to follow usage of [SimpleJSON library](https://github.com/oskarirauta/SimpleJSON) although internally they work quite different.
+
+Usage of library is very simple and straight-forward in my opinion.<br>
+Problem with json_cpp is that when trying to read not existing key from object, it creates a new key with empty(null) value to it.<br>
+Tools and guidance to avoid this though, are provided in the [API](API).
