@@ -3,4 +3,4 @@ It is built around std::variant and needs a relatively new compiler (c++17 or ne
 
 Usage of library is very simple and straight-forward in my opinion.<br>
 Problem with json_cpp is that when trying to read not existing key from object, it creates a new key with empty(null) value to it.<br>
-Tools and guidance to avoid this though, are provided in the [API](API).
+Tools and [guidance](API#comparators) to avoid this though, are provided in the [API](API).
