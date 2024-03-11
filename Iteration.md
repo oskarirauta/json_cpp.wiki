@@ -10,6 +10,15 @@ Not much of container functions are made available on JSON variable; just the ba
 
 These usually are enough in most cases where user is not supposed to control the container through iterator, instead value in wrapper inside iterator. Both kind of wrappers have same functions, but using mutating functions on a const wrapper will result in thrown exception warning that function is not available for const.
 
+## <sub><sup>Note about iterators</sup></sub>
+Iterators are available only for object and array types, trying to use them on other types does not harm, but it won't work;
+for example, if you have a JSON variable that holds type of string or int, and you try to
+```
+for ( const auto& j : json["my_string"] )
+	std::cout << j.to_string() << std::endl;
+```
+`std::cout...` will never be executed.
+
 ## Result Wrapper
 Wrappers have a set of functions that are available for normal JSON variable as well; not all, but for most people, enough. Through value() member, full access to JSON value of iterator though is available. On const wrapper it is copy of variable, and on non-const, it's reference to variable.
 
