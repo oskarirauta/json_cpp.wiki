@@ -4,6 +4,16 @@
  - JSON::Array() - Json array
  - JSON::Object() - Json Object
 
+### Extra constructors
+
+ - JSON::Int - alias to long long
+ - JSON::Float - alias to double
+ - JSON::Bool - alias to bool
+ - JSON::String - alias to std::string
+ - JSON::Null - alias to nullptr
+
+Extra constructors are unnecessary, you can simply use type directly or literature.
+
 JSON can be also constructed from other variables or variable types, such as variable types are
  - std::string
  - nullptr
