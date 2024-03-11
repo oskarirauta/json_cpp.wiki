@@ -217,6 +217,7 @@ or you can use operator based casting, supported direct types are:
  - std::to_string
  - double
  - long long
+ - int
  - bool
 
 and in-direct types ofcourse have int casted from long long for example.
