@@ -52,7 +52,7 @@ std::string str = it.to_string()
 
 If **.index()** is used on other type than array, -1 is returned. Or if **.name()** is used on other type than object type, result is empty string.
 
-<h2>Operators</h2>
+## Operators
  - std::string()
  - double()
  - long long()
@@ -61,8 +61,17 @@ If **.index()** is used on other type than array, -1 is returned. Or if **.name(
 
 These operators work exactly the same as they do when used with JSON() variable.
 
-<h2><sub><sup>Comparators</sup></sub></h2>
+## Comparators
  - bool operator ==(const JSON::TYPE type)
  - bool operator !=(const JSON::TYPE type)
 
 Also types can be compared across iterators, without needing to go through `JSON value()`
+
+## Output streams
+
+Both result types and iterators support output streams, so you just do this
+```
+for ( const auto& j : json["my_string"] )
+	std::cout << j << std::endl;
+```
+instead of using `std::cout << j.to_string() << std::endl;`
