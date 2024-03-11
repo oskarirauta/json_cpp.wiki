@@ -1,4 +1,4 @@
-Error codes are not described here, they have somewhat describing names and they are numbered for better identification. When these errors are thrown, description is available from **.what()** function.
+Error codes are not described here, they have somewhat describing names and they are numbered for better identification. When these errors are thrown, description is available from **.what()** function.<br>
 Errors thrown are type of JSON::exception which contains also some other useful information, in case this error happened during parsing of JSON.
 
  - NO_ERROR = 0
