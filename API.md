@@ -4,7 +4,7 @@
  - JSON::Array() - Json array
  - JSON::Object() - Json Object
 
-### <sub><sup>Extra constructors</sup></sub>
+#### Extra constructors
 
  - JSON::Int() - alias to long long
  - JSON::Float() - alias to double
