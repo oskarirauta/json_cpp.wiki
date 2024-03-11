@@ -231,10 +231,9 @@ You can output your json data to string with **.dump(bool minified = false)** me
 dump function outputs json data in _human readable format_ or as _minimised blob_, in exportable format, meaning that it's _valid JSON_ with necessary string escapes.
 
 ## Parsing
- - parse(const std::string&) <sub><sup>throws exception on error</sup></sub>
- - parse(const std::string&, JSON::ERROR&) <sub><sup>error or JSON::ERROR_CODE::NO_ERROR instead of throwing</sup></sub>
+ - parse(const std::string&)
 
-static member parse creates a JSON from string
+Static parse function creates JSON from string. If parsing fails, JSON::exception is throw'n with a message containing coordinates/position where in string the error occurred.
 
 ## Iteration
 
